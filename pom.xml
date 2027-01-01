@@ -84,7 +84,7 @@
         <dependency>
             <groupId>G-Earth</groupId>
             <artifactId>G-Earth-Api</artifactId>
-            <version>1.5.4-beta-29-SNAPSHOT</version>
+            <version>1.5.4-beta-30-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>org.fxmisc.richtext</groupId>
