@@ -9,7 +9,13 @@
     <packaging>jar</packaging>
     <version>1.2.13</version>
 
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
     <build>
+        <finalName>${project.artifactId}</finalName>
+
         <resources>
             <!-- Embedded FXML and CSS resources -->
             <resource>
@@ -26,7 +32,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>2.5</version>
+                <version>3.5.1</version>
                 <configuration>
                     <outputDirectory>${project.build.directory}/bin</outputDirectory>
                     <archive>
@@ -36,16 +42,14 @@
                             <mainClass>extension.GPresetsLauncher</mainClass>
                             <useUniqueVersions>false</useUniqueVersions>
                             <classpathPrefix>lib/</classpathPrefix>
-                            <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
                         </manifest>
                     </archive>
-                    <finalName>${project.artifactId}</finalName>
                 </configuration>
             </plugin>
 
             <plugin>
                 <artifactId>maven-assembly-plugin</artifactId>
-                <version>2.5</version>
+                <version>3.8.0</version>
                 <executions>
                     <execution>
                         <phase>package</phase>
@@ -60,11 +64,14 @@
                         <manifest>
                             <mainClass>extension.GPresetsLauncher</mainClass>
                         </manifest>
+                        <manifestEntries>
+                            <!-- Read by G-Earth to detect Java 8 extensions -->
+                            <Build-Jdk>${java.version}</Build-Jdk>
+                        </manifestEntries>
                     </archive>
                     <descriptorRefs>
                         <descriptorRef>jar-with-dependencies</descriptorRef>
                     </descriptorRefs>
-                    <finalName>${project.artifactId}</finalName>
                     <appendAssemblyId>false</appendAssemblyId>
                 </configuration>
             </plugin>
@@ -72,7 +79,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
+                <version>3.16.0</version>
                 <configuration>
                     <release>21</release>
                 </configuration>
@@ -84,27 +91,12 @@
         <dependency>
             <groupId>G-Earth</groupId>
             <artifactId>G-Earth-Api</artifactId>
-            <version>1.5.4-beta-29-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>commons-io</groupId>
-            <artifactId>commons-io</artifactId>
-            <version>2.14.0</version>
-        </dependency>
-        <dependency>
-            <groupId>org.json</groupId>
-            <artifactId>json</artifactId>
-            <version>20231013</version>
+            <version>1.5.4-beta-30-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>org.fxmisc.richtext</groupId>
             <artifactId>richtextfx</artifactId>
-            <version>0.11.7</version>
-        </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>jul-to-slf4j</artifactId>
-            <version>2.0.20</version>
+            <version>0.11.8</version>
         </dependency>
     </dependencies>
 
